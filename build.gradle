@@ -1,0 +1,48 @@
+plugins {
+    id 'java'
+    id 'com.gradle.plugin-publish' version '2.0.0'
+    id("org.gradle.plugin-compatibility") version "1.0.0"
+    id("xyz.jpenilla.run-paper") version "3.0.2"
+}
+
+group = 'io.github.monsieurdoceo.guizer'
+version = '0.0.1'
+
+gradlePlugin {
+    website = 'https://github.com/monsieurdoceo/Guizer'
+    vcsUrl = 'https://github.com/monsieurdoceo/Guizer.git'
+
+    plugins {
+        register('Guizer') {
+            id = 'io.github.monsieurdoceo.guizer'
+            displayName = 'Guizer'
+            description = 'An Api to create and manage guis on the server.'
+            tags.set(['gui', 'api', 'server', 'java', 'minecraft'])
+            implementationClass = 'io.github.monsieurdoceo.guizer.GuizerPlugin'
+            compatibility {
+                features {
+                    configurationCache = true
+                }
+            }
+        }
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://repo.papermc.io/repository/maven-public/' }
+}
+
+dependencies {
+    compileOnly 'io.papermc.paper:paper-api:1.21.10-R0.1-SNAPSHOT'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+runServer {
+    minecraftVersion("1.21.10")
+}
