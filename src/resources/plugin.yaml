@@ -1,5 +1,5 @@
 name: Filizer
-version: 0.0.1
+version: 0.0.2
 main: io.github.monsieurdoceo.guizer.GuizerPlugin
 api-version: 1.21.10
 authors: [MonsieurDoceo, TheSayko]
